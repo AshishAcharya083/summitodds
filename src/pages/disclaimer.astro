@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildCategorySchema, buildMeta } from '../lib/seo';
+
+const meta = buildMeta({
+  title: 'Affiliate and gambling disclaimer',
+  description:
+    'SummitOdds publishes affiliate-led betting content and discloses commercial relationships while encouraging responsible gambling for all readers.',
+  pathname: '/disclaimer',
+});
+---
+
+<BaseLayout {...meta} schema={buildCategorySchema('Disclaimer', '/disclaimer', meta.description)}>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="font-display text-4xl font-bold text-ink">Affiliate and gambling disclaimer</h1>
+    <p class="mt-6 text-lg leading-8 text-slate-600">SummitOdds may earn compensation from qualified clicks and signups through affiliate links. Editorial decisions remain independent. Gambling carries risk and should only be undertaken by adults in jurisdictions where it is legal.</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import { buildCategorySchema, buildMeta } from '../../lib/seo';
+import { getPosts } from '../../lib/api';
+
+const posts = await getPosts({ page: 1, limit: 12 });
+const meta = buildMeta({
+  title: 'All betting and market posts',
+  description:
+    'Browse SummitOdds coverage across predictive markets, sports betting promos, daily analysis, and timely news in a crawlable, indexable archive.',
+  pathname: '/blog',
+  nextUrl: posts.totalPages > 1 ? `${import.meta.env.SITE_URL ?? 'https://summitodds.com'}/blog/2` : undefined,
+});
+---
+
+<BaseLayout {...meta} schema={buildCategorySchema('SummitOdds Blog', '/blog', meta.description)}>
+  <CategoryLayout
+    title="SummitOdds Blog"
+    description="Daily articles designed for scale, featured snippets, and affiliate-friendly discovery across fast-moving market topics."
+    posts={posts.data}
+    currentPage={1}
+    totalPages={posts.totalPages}
+    basePath="/blog"
+  />
+</BaseLayout>
